@@ -1,26 +1,26 @@
+//Author : PRTBWS
 #include <bits/stdc++.h>
 using namespace std;
-using ll = long long;
+
+#define forn(i, n) for (int i = 0; i < int(n); i++)
+//#define int long long
 
 void solve(){
+
     int n;
     cin >> n;
-    string s;
-    cin >> s ;
 
-    vector<int> f(26,0);
-    for(char c : s) f[c-'a']++;
-
-    string a = "", b = "";
+    vector<int>a(n);
+    forn(i,n) cin >> a[i];
 
     
 }
 
-int main() {
+signed main() {
     ios::sync_with_stdio(false);
     cin.tie(NULL);
 
-    int t;
+    int t = 1;
     cin >> t;
     while(t--)
         solve();
