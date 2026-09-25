@@ -1,5 +1,6 @@
 n = int(input())
 
+
 ans = []
 ans.append(n)
 while n!=1:
