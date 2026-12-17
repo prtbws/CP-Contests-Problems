@@ -1,3 +1,8 @@
 *.exe
 Questions/.cph/
+Questions/.zed/
+/.zed/
+/.cph/
+.zed/
+.cph/
 *txt
