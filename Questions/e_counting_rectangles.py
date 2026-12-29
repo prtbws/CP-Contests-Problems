@@ -1,56 +1,54 @@
+# Problem: E. Counting Rectangles
+# Platform: Codeforces
+# URL: https://codeforces.com/problemset/problem/1722/E
+# Time Limit: 6000 ms | Memory Limit: 256 MB
 
-def solve():
-    n, q = map(int, input().split())
+import sys
+input = sys.stdin.readline
 
-    rectangles = []
-    max_h = 0
-    max_w = 0
+def solve() -> None:
 
-    for _ in range(n):
+
+    n,q = map(int, input().split())
+
+    a = [[0]*1001 for _ in range(1001)]
+
+    for _ in range(n) :
         h, w = map(int, input().split())
-        rectangles.append((h, w))
-        max_h = max(max_h, h)
-        max_w = max(max_w, w)
+        a[h][w] += h*w
 
-    # Store the total area of rectangles at each (h, w)
-    pref = [[0] * (max_w + 1) for _ in range(max_h + 1)]
+    pref = [[0]*1001 for _ in range(1001)]
 
-    for h, w in rectangles:
-        pref[h][w] += h * w
+    for i in range(1, 1001) :
+        for j in range(1, 1001) :
 
-    # Build 2D prefix sum
-    for i in range(1, max_h + 1):
-        row = pref[i]
-        prev = pref[i - 1]
-        curr = 0
+            pref[i][j] = (
+                a[i][j]+pref[i-1][j]+pref[i][j-1]-pref[i-1][j-1]
+            )
 
-        for j in range(1, max_w + 1):
-            curr += row[j]
-            row[j] = curr + prev[j]
 
-    def get(x, y):
-        x = min(x, max_h)
-        y = min(y, max_w)
+    for _ in range(q) :
 
-        if x <= 0 or y <= 0:
-            return 0
-
-        return pref[x][y]
-
-    for _ in range(q):
+        
         hs, ws, hb, wb = map(int, input().split())
+        print(
 
-        ans = (
-            get(hb - 1, wb - 1)
-            - get(hs, wb - 1)
-            - get(hb - 1, ws)
-            + get(hs, ws)
+            pref[hb-1][wb-1]
+            - pref[hs][wb-1]
+            - pref[hb-1][ws]
+            + pref[hs][ws]
         )
+        
+    
+    # n = int(input())
+    # a = list(map(int, input().split()))
 
-        print(ans)
 
+if __name__ == "__main__":
+    t = 1
+    t = int(input())
+    for _ in range(t):
+        solve()
 
-t = int(input())
-
-for _ in range(t):
-    solve()
+# Hey, I am using zed-cph!
+# https://github.com/prtbws/zed-cph
