@@ -5,4 +5,6 @@ Questions/.zed/
 /.cph/
 .zed/
 .cph/
+.vs/
+.vscode/
 *txt
